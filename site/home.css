@@ -342,7 +342,7 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 #main>.con:only-child{padding-block:clamp(36px,5vw,80px)}
 /* Policy pages and footer links */
 @media(min-width:981px){.ph-s .wrap{grid-template-columns:minmax(0,1fr)}}
-.pp{max-width:54em;margin-inline:auto}.pp a{color:var(--red-t);font-weight:600}
+.pp p{text-wrap:wrap}.pp a{color:var(--red-t);font-weight:600}
 .pol{display:inline-flex;gap:22px;margin-left:auto}.pol a{color:#fff;text-decoration:underline}
 @media(max-width:900px){.pol{margin-left:0}}
 @media(min-width:901px){.legal{padding-right:76px}}
