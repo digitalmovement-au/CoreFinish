@@ -6,18 +6,19 @@
 	const nav = $('#nav'), burger = $('.burger');
 	const menu = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; };
 	burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
-	nav.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
-	document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
+	const subs = $$('.has', nav);
+	const sub = (li, open) => { li.classList.toggle('open', open); $('.sub-t', li).setAttribute('aria-expanded', open); };
+	subs.forEach((li) => $('.sub-t', li).addEventListener('click', () => { const open = !li.classList.contains('open'); subs.forEach((x) => sub(x, x === li && open)); }));
+	document.addEventListener('click', (e) => { if (!nav.contains(e.target)) subs.forEach((x) => sub(x, false)); });
+	document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const li = subs.find((x) => x.classList.contains('open')); if (li) { sub(li, false); $('.sub-t', li).focus(); } else if (nav.classList.contains('open')) { menu(false); burger.focus(); } });
 
-	/* Scroll progress, back to top and the current menu item */
-	const up = $('.up'), links = $$('a', nav).map((a) => [a, $(a.hash)]);
+	/* Scroll progress and back to top */
+	const up = $('.up');
 	let waiting = false;
 	const onScroll = () => {
 		waiting = false;
 		root.style.setProperty('--p', Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
 		up.classList.toggle('on', scrollY > 700);
-		const now = links.filter(([, s]) => { const r = s.getBoundingClientRect(); return r.top < innerHeight * .4 && r.bottom > innerHeight * .4; })[0];
-		links.forEach(([a]) => (now && now[0] === a ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 	};
 	addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(onScroll); } }, { passive: true });
 	addEventListener('resize', onScroll);
@@ -38,31 +39,22 @@
 		$$('[data-part]', box).forEach((g) => g.addEventListener('click', () => pick(g.dataset.part)));
 	});
 
-	/* Service tiles choose the matching option in the form */
-	$$('[data-pick-service]').forEach((a) => a.addEventListener('click', () => {
-		const r = $$('#quote [name=Service]').find((x) => x.value === a.dataset.pickService);
-		if (r) r.checked = true;
-	}));
-
 	/* Map */
 	const spots = { sunshine: [-26.68, 153.07, 10], brisbane: [-27.47, 153.03, 11], logan: [-27.69, 153.13, 11], gold: [-28.02, 153.4, 10] };
 	const names = { sunshine: 'Sunshine Coast', brisbane: 'Brisbane', logan: 'Our base', gold: 'Gold Coast' };
-	if (window.L) {
-		const map = L.map('map', { scrollWheelZoom: false });
-		const all = L.latLngBounds(Object.values(spots).map((s) => s.slice(0, 2)));
-		map.fitBounds(all, { padding: [50, 50] });
+	const box = $('#map');
+	if (box && window.L) {
+		const map = L.map(box, { scrollWheelZoom: false }), focus = spots[box.dataset.focus];
+		if (focus) map.setView(focus.slice(0, 2), focus[2]);
+		else map.fitBounds(L.latLngBounds(Object.values(spots).map((s) => s.slice(0, 2))), { padding: [50, 50] });
 		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-		const go = (k) => {
-			$$('[data-area]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.area === k));
-			map.setView(spots[k].slice(0, 2), spots[k][2], { animate: !matchMedia('(prefers-reduced-motion:reduce)').matches });
-		};
 		Object.entries(spots).forEach(([k, s]) => {
-			const n = k === 'logan' ? 30 : 24;
-			L.marker(s.slice(0, 2), { title: names[k], alt: names[k], icon: L.divIcon({ className: 'pin' + (k === 'logan' ? ' base' : ''), iconSize: [n, n] }) })
-				.addTo(map).on('click', () => go(k)).bindTooltip(names[k], { permanent: true, direction: k === 'logan' ? 'left' : 'right', offset: k === 'logan' ? [-16, 0] : [14, 0], className: 'lab' });
+			const n = k === 'logan' ? 30 : 24, link = $(`[data-area="${k}"]`);
+			const m = L.marker(s.slice(0, 2), { title: names[k], alt: names[k], interactive: !!link, keyboard: !!link, icon: L.divIcon({ className: 'pin' + (k === 'logan' ? ' base' : ''), iconSize: [n, n] }) })
+				.addTo(map).bindTooltip(names[k], { permanent: true, direction: k === 'logan' ? 'left' : 'right', offset: k === 'logan' ? [-16, 0] : [14, 0], className: 'lab' });
+			if (link) m.on('click', () => { location.href = link.href; });
 		});
-		$$('[data-area]').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => go(b.dataset.area)); });
-	} else {
+	} else if (box) {
 		root.classList.add('no-map');
 	}
 
