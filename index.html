@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
 <meta property="og:image" content="https://digitalmovement-au.github.io/CoreFinish/wp-content/plugins/corefinish-core/seed/weatherboard-verandah.webp">
-<link rel='stylesheet' id='corefinish-css' href='wp-content/themes/corefinish/assets/css/site.css' media='all' />
+<link rel='stylesheet' id='corefinish-css' href='wp-content/themes/corefinish/assets/css/site.css?v=2' media='all' />
 </head>
 <body class="home page-template-default page page-id-4 wp-embed-responsive">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
 <li><a href="#queenslanders">Queenslanders</a></li>
 <li><a href="#about">About</a></li>
 <li><a href="#areas">Service areas</a></li>
-<li><a href="#quote">Contact</a></li>
+<li><a href="#contact">Contact</a></li>
 </ul>
 			</nav>
 			<a class="top-tel" href="tel:+61401836379">0401 836 379</a>
@@ -36,16 +36,29 @@
 			</div>
 </header>
 <main id="main">
-<section class="head has-arc head-home">
+<section class="head head-form">
 	<div class="head-text">
 		<h1>Brisbane house painters who know Queenslanders</h1>
-		<p class="lead">Core Finish repaints older homes and paints new ones, inside and out. We work across Brisbane, Logan, the Gold Coast and the Sunshine Coast.</p>		<div class="btns"><a class="btn" href="#quote">Get a free quote</a><a class="btn btn-line" href="tel:+61401836379">Call 0401 836 379</a></div>					<ul class="creds">
+		<p class="lead">Core Finish repaints older homes and paints new ones, inside and out. We work across Brisbane, Logan, the Gold Coast and the Sunshine Coast.</p>		<div class="btns"><a class="btn btn-line" href="tel:+61401836379">Call 0401 836 379</a></div>					<ul class="creds">
 				<li>QBCC licence 15225601</li>
 				<li>Fully insured</li>
 				<li>Licensed since 2017</li>
 			</ul>
 			</div>
-		<div class="arc"><img width="1360" height="1020" src="wp-content/plugins/corefinish-core/seed/weatherboard-verandah.webp" class="attachment-full size-full" alt="White weatherboard house with a panelled front door, timber verandah and charcoal front stairs" loading="eager" fetchpriority="high" decoding="async" /></div>
+		<form class="form" id="quote" action="mailto:martonemil86@gmail.com" method="post" enctype="text/plain">
+		<h2>Get a free quote</h2>
+		<div class="errors" id="q-errors" role="alert" hidden></div>
+		<div class="field"><label for="q-name">Your name</label><input id="q-name" name="Name" autocomplete="name" required maxlength="100"></div>
+		<div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="Phone" type="tel" autocomplete="tel" required maxlength="30"></div>
+		<div class="field"><label for="q-suburb">Suburb</label><input id="q-suburb" name="Suburb" autocomplete="address-level2" maxlength="80"></div>
+		<div class="field"><label for="q-service">What needs painting?</label><select id="q-service" name="Service">
+			<option value="">Choose a service</option>
+			<option>Interior Painting</option><option>Exterior Painting</option><option>Queenslander Painting</option><option>Commercial Painting</option><option>Deck Painting</option><option>House Power Washing</option><option>Not sure yet</option>
+		</select></div>
+		<div class="field full"><label for="q-msg">About the job</label><textarea id="q-msg" name="About the job" rows="3" maxlength="1000"></textarea></div>
+		<div class="full"><button class="btn" type="submit">Get a free quote</button>
+		<p class="small" id="q-note" role="status">This opens your email app with the details filled in. Add photos there, then press send.</p></div>
+	</form>
 	</section>
 <section class="band">
 	<div class="wrap split">
@@ -127,7 +140,7 @@
 		<li><a href="#quote"><strong>Sunshine Coast</strong><span>Interior and exterior painting on the Sunshine Coast, from beach houses to hinterland timber homes.</span></a></li>
 	</ul>
 </div></section>
-<section class="quote">
+<section class="quote" id="contact">
 	<div class="wrap quote-grid">
 		<div>
 			<h2>Get a free quote</h2>
@@ -136,7 +149,7 @@
 			<p><a href="mailto:martonemil86@gmail.com">martonemil86@gmail.com</a></p>
 			<ul class="creds"><li>QBCC licence 15225601</li><li>Fully insured</li></ul>
 		</div>
-		<div class="form" id="quote">
+		<div class="form">
 			<div class="full"><p><strong>Tell us your suburb, what needs painting and the best number to reach you.</strong> Attach a few photos if you have them.</p>
 			<div class="btns"><a class="btn" href="mailto:martonemil86@gmail.com?subject=Quote%20request">Email for a free quote</a><a class="btn btn-line" href="tel:+61401836379">Call 0401 836 379</a></div></div>
 		</div>
@@ -155,7 +168,7 @@
 				<li><a href="#quote">Interior Painting</a></li><li><a href="#quote">Exterior Painting</a></li><li><a href="#queenslanders">Queenslander Painting</a></li><li><a href="#quote">Commercial Painting</a></li><li><a href="#quote">Deck Painting</a></li><li><a href="#quote">House Power Washing</a></li>			</ul></div>
 			<div><h2>Service areas</h2><ul>
 				<li><a href="#quote">Brisbane</a></li><li><a href="#quote">Logan</a></li><li><a href="#quote">Gold Coast</a></li><li><a href="#quote">Sunshine Coast</a></li>			</ul></div>
-			<div><h2>Core Finish</h2><ul><li><a href="#about">About</a></li><li><a href="#quote">Contact</a></li></ul></div>
+			<div><h2>Core Finish</h2><ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
 		</div>
 				<p class="legal">
 			<span>Core Finish Pty Ltd</span>
@@ -170,5 +183,31 @@
 	<a href="#quote">Get a free quote</a>
 </div>
 <script src="wp-content/themes/corefinish/assets/js/site.js" id="corefinish-js" defer data-wp-strategy="defer"></script>
+<script>
+/* Without WordPress there is no server to send the form, so it writes the email for the visitor. */
+(() => {
+	const form = document.getElementById('quote'), errs = document.getElementById('q-errors'), note = document.getElementById('q-note');
+	const name = document.getElementById('q-name'), phone = document.getElementById('q-phone');
+	form.noValidate = true;
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const bad = [];
+		if (!name.value.trim()) bad.push([name, 'Enter your name.']);
+		if (phone.value.replace(/\D/g, '').length < 8) bad.push([phone, 'Enter a phone number with at least 8 digits.']);
+		[name, phone].forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+		errs.replaceChildren(...bad.map((b) => Object.assign(document.createElement('p'), { textContent: b[1] })));
+		errs.hidden = !bad.length;
+		if (bad.length) {
+			bad.forEach((b) => { b[0].setAttribute('aria-invalid', 'true'); b[0].setAttribute('aria-describedby', 'q-errors'); });
+			bad[0][0].focus();
+			return;
+		}
+		const body = [...new FormData(form)].filter((f) => f[1].trim()).map((f) => f[0] + ': ' + f[1].trim()).join('\r\n');
+		const suburb = form.elements.Suburb.value.trim();
+		note.textContent = 'Your email app should now be open. Press send there to finish. Nothing opened? Call 0401 836 379.';
+		location.href = 'mailto:martonemil86@gmail.com?subject=' + encodeURIComponent('Quote request' + (suburb ? ', ' + suburb : '')) + '&body=' + encodeURIComponent(body);
+	});
+})();
+</script>
 </body>
 </html>
