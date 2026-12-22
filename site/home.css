@@ -344,7 +344,6 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 .pol{display:inline-flex;gap:22px;margin-left:auto}.pol a{color:#fff;text-decoration:underline}
 @media(max-width:900px){.pol{margin-left:0}}
 @media(min-width:901px){.legal{padding-right:76px}}
-@media(max-width:900px){.foot{padding-bottom:100px}}
 /* Alternating light sections, and cards that stand out on either one */
 .bg-w{background:#fff}.bg-m{background:var(--mist)}
 .bg-w .sg li,.bg-w .mt6 a,.bg-w .pc li,.bg-w .al a{background:var(--mist);box-shadow:none}
@@ -382,7 +381,7 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 /* Phones: one floating call button */
 .callnow{display:none}
 @media(max-width:760px){.callnow{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:26;translate:-50% 0;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 28px;border-radius:99px;border:3px solid #fff;background:var(--red-t);color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;text-transform:capitalize;white-space:nowrap;box-shadow:0 12px 28px -6px rgb(26 28 31/.6)}
-.callnow:active{background:var(--red-d)}.foot{padding-bottom:110px}}
+.callnow:active{background:var(--red-d)}}
 .lp .legal{margin-top:0;border-top:0;padding-top:0}.lp .foot{padding-top:32px}
 /* Red buttons shine now and then; the main calls to action also pulse */
 @keyframes shine{0%,62%{background-position:160% 0}88%,100%{background-position:-70% 0}}
@@ -401,3 +400,7 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(min-width:901px){.hc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Phones: questions and answers read from the left */
 @media(max-width:760px){.fl summary{justify-content:flex-start;text-align:left;padding-inline:20px 66px}.fl details p{text-align:left;padding-inline:20px}.fg h2{text-align:left}}
+/* Phones: one-line help strip, no gap under the footer, floating button leaves at the footer */
+@media(max-width:760px){.faq .ask{flex-wrap:nowrap;width:100%;justify-content:space-between;gap:10px;padding:8px}.faq .ask>span:nth-child(2){flex:1;min-width:0;margin:0;text-align:left;white-space:nowrap}.ask .dm{display:none}.ask .ci{width:46px;height:46px}
+.foot{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.callnow{transition:opacity .25s,visibility .25s}.at-foot .callnow{opacity:0;visibility:hidden}.at-end .up{opacity:0;visibility:hidden}}

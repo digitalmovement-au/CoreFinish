@@ -31,6 +31,12 @@
 		const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add(cls); io.unobserve(e.target); } }), { threshold });
 		els.forEach((x) => io.observe(x));
 	};
+	/* On phones the floating button steps aside at the footer, and back-to-top at the copyright row */
+	if ('IntersectionObserver' in window) [['.foot', 'at-foot'], ['.legal', 'at-end']].forEach(([s, cls]) => {
+		const el = $(s);
+		if (el) new IntersectionObserver(([e]) => root.classList.toggle(cls, e.isIntersecting)).observe(el);
+	});
+
 	seen($$('.rv'), 'in', .08);
 	seen($$('.steps'), 'on', .35);
 	seen($$('.steps li'), 'on', .5);
