@@ -383,3 +383,9 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(max-width:760px){.callnow{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:26;translate:-50% 0;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 28px;border-radius:99px;border:3px solid #fff;background:var(--red-t);color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;text-transform:capitalize;white-space:nowrap;box-shadow:0 12px 28px -6px rgb(26 28 31/.6)}
 .callnow:active{background:var(--red-d)}.foot{padding-bottom:110px}}
 .lp .legal{margin-top:0;border-top:0;padding-top:0}.lp .foot{padding-top:32px}
+/* Red buttons shine now and then; the main calls to action also pulse */
+@keyframes shine{0%,62%{background-position:160% 0}88%,100%{background-position:-70% 0}}
+@keyframes pulse{0%{box-shadow:0 12px 24px -12px rgb(216 19 18/.75),0 0 0 0 rgb(238 23 22/.55)}55%,100%{box-shadow:0 12px 24px -12px rgb(216 19 18/.75),0 0 0 15px rgb(238 23 22/0)}}
+.btn:not(.btn-w,.btn-d)::before,.callnow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgb(255 255 255/.5) 50%,transparent 62%) 160% 0/55% 100% no-repeat;animation:shine 4.2s ease-in-out infinite}
+.top .btn-s,.qf .btn[type=submit],.callnow{animation:pulse 2.4s ease-out infinite}
+.btn:hover::before{animation:none}.top .btn-s:hover,.qf .btn[type=submit]:hover{animation:none}
