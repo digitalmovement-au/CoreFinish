@@ -39,7 +39,6 @@
 
 	seen($$('.rv'), 'in', .08);
 	seen($$('.steps'), 'on', .35);
-	seen($$('.steps li'), 'on', .5);
 
 	/* Queenslander drawing */
 	$$('[data-house]').forEach((box) => {
