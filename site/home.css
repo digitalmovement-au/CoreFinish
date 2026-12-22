@@ -477,7 +477,6 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 /* Header menu and footer headings: larger and heavier */
 .top nav>ul>li>a{font-size:1.09rem;font-weight:700}
 .top nav>ul>li>a[aria-current]{font-weight:900}
-.lpl{font-weight:700}
 .foot h2{font-size:1.45rem;font-weight:850;line-height:1.2;margin-bottom:16px}
 @media(max-width:1120px){.top nav>ul>li>a{font-size:1.25rem}}
 @media(min-width:981px) and (max-width:1060px){.foot h2{font-size:1.3rem}}
