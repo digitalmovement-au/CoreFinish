@@ -421,7 +421,7 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 .big span{min-width:70px;padding:12px 8px}.big b{font-size:1.9rem}
 #quote-top{scroll-margin-top:12px}
 /* Ads page, poster style */
-.lp .xl,.lp .kick,.lp .xn,.lp .xnum,.lp .big3,.lp .con-l h2,.lp .pn h2,.lp .x3 h3,.lp .x3 b{font-weight:900;font-stretch:70%;text-transform:uppercase;letter-spacing:-.012em}
+.lp .xl,.lp .kick,.lp .xn,.lp .big3,.lp .con-l h2,.lp .pn h2,.lp .x3 h3,.lp .x3 b{font-weight:900;font-stretch:70%;text-transform:uppercase;letter-spacing:-.012em}
 .xl{font-size:clamp(3.5rem,8.6vw,9rem);line-height:.9}.xl em{font-style:normal;color:var(--red-t)}.c{text-align:center}
 .xlead{font-size:clamp(1.3rem,2vw,1.9rem);line-height:1.35;font-weight:500}.xl+.xlead{margin-top:22px}
 .xs{font-size:1.2rem}.kick{font-size:clamp(1.3rem,1.8vw,1.7rem);line-height:1}
@@ -456,7 +456,7 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(min-width:981px){.xw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 .x3{display:grid;gap:30px;margin-top:56px}.x3 li{text-align:center}.x3 b{display:block;font-size:clamp(9rem,17vw,17rem);line-height:.82;color:var(--red-t)}.x3 h3{margin:22px 0 10px;font-size:clamp(2.4rem,3.6vw,3.8rem);line-height:.95}.x3 p{font-size:1.2rem}
 @media(min-width:761px){.x3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.lic{text-align:center}.xnum{margin:26px 0;font-size:clamp(3rem,11.5vw,13.5rem);line-height:.86;white-space:nowrap}.lic .xl{margin-top:16px}.xq{margin-bottom:48px}
+.xq{margin-bottom:48px}
 .lp .con-l h2{font-size:clamp(3rem,5.4vw,6rem);line-height:.9}.lp .con-l h2+p{font-size:1.25rem}
 @media(max-width:760px){.xa{justify-content:center}.xb{width:100%}.big3,.big3+.xlead,.xw h2{text-align:center}.pn div{width:100%;text-align:center}.pt{border-radius:22px;margin-top:32px}.pt-roll .i{width:62px;height:62px;margin:-31px;padding:14px}.pt-tag{top:12px;font-size:.95rem;padding:5px 13px}.pt-tag.l{left:12px}.pt-tag.r{right:12px}.sw i{width:52px;height:52px}.sw{display:grid;grid-template-columns:repeat(3,1fr)}.sw legend{padding:0}.xo{text-align:center;border-radius:28px}.xn{justify-content:center}.xo .cd{gap:6px}.xo .cd span{min-width:66px;padding:12px 4px}.xo .cd b{font-size:1.9rem}.obar{font-size:.95rem}}
 .pt-roll .i{max-width:none}.badge{flex:none}
