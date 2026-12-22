@@ -482,3 +482,11 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(min-width:981px) and (max-width:1060px){.foot h2{font-size:1.3rem}}
 /* This stylesheet is for the Google Ads page only. Site pages use home.css. */
 @media(max-width:370px){.lp .logo img{height:30px;width:auto}.lp .top .btn-s{padding-inline:11px;gap:6px}}
+/* Screen-size tidy-up */
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+@media(max-width:1199px){.legal{justify-content:center;text-align:center;padding-inline:0;gap:8px 28px}.pol{flex-basis:100%;justify-content:center;margin:6px 0 0}.at-end .up{opacity:0;visibility:hidden}}
+@media(max-width:800px){.legal{flex-direction:column;align-items:center}.pol{flex-basis:auto}}
+@media(max-width:400px){.lp .btn{padding-inline:14px;gap:8px}.lp .xa .btn,.lp .hero .btns .btn{font-size:1.08rem}}
+@media(max-width:350px){.lp .xo{padding-inline:16px}.lp .xo .xn{zoom:.82}.lp .xa .btn{font-size:1rem}}
+@media(max-width:350px){.lp .xo .cd span{min-width:0;padding-inline:6px}.lp .xo .cd b{font-size:1.9rem}.lp .xo-r{min-width:0}.lp .xo .btn{white-space:normal}}
+@media(max-width:385px){.con-l{padding-inline:14px}.con-l li{font-size:.98rem;gap:10px}.con-l li>span{width:42px;height:42px}}
