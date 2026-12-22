@@ -514,3 +514,4 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 .rm-b{padding-bottom:8px}.zt .rm+.zb{margin-top:16px}
 @media(min-width:901px){.zz:has(.rm[open]){align-items:start}}
 @media(max-width:760px){.zt .rm summary{align-self:center}}
+.rm{margin-top:10px}.rm-b{padding-top:4px}
