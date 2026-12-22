@@ -493,3 +493,4 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(max-width:370px){.chips{grid-template-columns:minmax(0,1fr)}.nb{gap:8px}.nb li{padding-inline:9px;gap:6px;font-size:.92rem}.lp .top .btn-s{padding-inline:11px;gap:6px;font-size:.92rem}.lp .logo img{height:32px;width:auto}}
 @media(max-width:370px){.lp .pn h2,.lp .con-l h2{font-size:2.6rem}.con-l{padding-inline:14px}.con-l li{font-size:.95rem}}
 @media(min-width:981px) and (max-width:1120px){.chip{padding-inline:7px;gap:5px;font-size:.95rem}}
+@media(max-width:370px){.con .qf{min-width:0;padding-inline:18px}.qf .btn[type=submit]{padding-inline:12px;gap:6px;font-size:1rem}}
