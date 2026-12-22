@@ -263,3 +263,6 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 /* Five tiles: three on the first row, two on the second */
 @media(min-width:981px){.tiles:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.tiles:has(>:nth-child(5):last-child)>li{grid-column:span 2}.tiles:has(>:nth-child(5):last-child)>li:nth-child(n+4){grid-column:span 3}}
 @media(min-width:1001px){.cb{flex-wrap:nowrap}.cb .btns{flex:none}}
+.tel-ic{flex:none}
+@media(min-width:1121px) and (max-width:1240px){.top .wrap{gap:10px}.top nav>ul{gap:0}.top nav>ul>li>a{padding-inline:9px}.top .btn-s{padding-inline:18px}}
+@media(max-width:980px){.ph .deco,.stats .deco{display:none}}
