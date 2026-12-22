@@ -67,6 +67,20 @@
 		root.classList.add('no-map');
 	}
 
+	/* Offer countdown. It runs to one fixed date for everyone, and the offer disappears when that passes. */
+	const clocks = $$('[data-deadline]');
+	if (clocks.length) {
+		const end = new Date(clocks[0].dataset.deadline).getTime();
+		const tick = () => {
+			const left = Math.floor((end - Date.now()) / 1000);
+			if (left <= 0) { $$('[data-offer]').forEach((x) => { x.hidden = true; }); clearInterval(timer); return; }
+			const v = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+			clocks.forEach((c) => $$('[data-u]', c).forEach((b) => { b.textContent = String(v[b.dataset.u]).padStart(2, '0'); }));
+		};
+		const timer = setInterval(tick, 1000);
+		tick();
+	}
+
 	/* Quote forms. There is no server on GitHub Pages, so this writes the email for the visitor. */
 	$$('[data-qf]').forEach((form) => {
 		const errs = $('.errs', form), note = $('.qf-note', form), name = $('[name=Name]', form), phone = $('[name=Phone]', form), email = $('[name=Email]', form);
