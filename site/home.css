@@ -2,7 +2,7 @@
 @property --q{syntax:"<number>";inherits:true;initial-value:1}
 /* Static homepage for GitHub Pages. The WordPress theme has its own stylesheet and is not affected. */
 @font-face{font-family:Archivo;src:url(../wp-content/themes/corefinish/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--red:#EE1716;--red-t:#D81312;--red-d:#B40E0D;--char:#43484C;--ink:#24272A;--deep:#1A1C1F;--mist:#F1F3F4;--line:#D3D8DB;--soft:#5B6166;
+:root{--red:#EE1716;--red-t:#D81312;--red-d:#B40E0D;--char:#43484C;--ink:#24272A;--deep:#1A1C1F;--mist:#F8EFDF;--cream:#F8EFDF;--line:#DDD3C1;--soft:#5B6166;
 --max:1440px;--gut:clamp(20px,4vw,48px);--gap:clamp(76px,8.6vw,136px);--r:24px;--sh:0 18px 40px -18px rgb(36 39 42/.38)}
 @media(min-width:1920px){:root{--max:1880px;--gut:20px}}
 *,*::before,*::after{box-sizing:border-box}
@@ -55,7 +55,7 @@ a{color:inherit;text-underline-offset:.18em}
 .deco .red{color:var(--red);opacity:.32}
 .deco .i{width:var(--s);height:var(--s);stroke-width:1.3}
 
-.hero{position:relative;background:linear-gradient(120deg,#fff,var(--mist) 45%,#E6E9EB)}
+.hero{position:relative;background:linear-gradient(120deg,#fff,var(--mist) 45%,#F0E3CC)}
 .hero-g{position:relative;display:grid;gap:44px clamp(36px,5vw,96px);padding-block:clamp(36px,4vw,64px)}
 .hero-t{min-width:0}
 .pill{display:inline-flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh);font-weight:600;font-size:1rem}
@@ -494,3 +494,13 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(max-width:370px){.lp .pn h2,.lp .con-l h2{font-size:2.6rem}.con-l{padding-inline:14px}.con-l li{font-size:.95rem}}
 @media(min-width:981px) and (max-width:1120px){.chip{padding-inline:7px;gap:5px;font-size:.95rem}}
 @media(max-width:370px){.con .qf{min-width:0;padding-inline:18px}.qf .btn[type=submit]{padding-inline:12px;gap:6px;font-size:1rem}}
+/* Cream accents on the dark sections */
+.svc .eye,.qld .eye,.con-l .eye,.foot h2{color:var(--cream)}.con-l small,.foot,.foot a{color:#E6DECF}.foot a:hover{color:#fff}
+/* Reviews */
+.rvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.rvw li{display:flex;flex-direction:column;align-items:center;gap:18px;padding:36px 30px;border-radius:28px;background:#fff;text-align:center;box-shadow:0 18px 40px -26px rgb(36 39 42/.4)}
+.bg-w .rvw li{background:var(--mist);box-shadow:none}
+.rvw p{margin:0;font-size:1.08rem}.rvw .who{margin-top:auto}.rvw .who strong,.rvw .who span{display:block}.rvw .who span{color:var(--soft)}
+.stars{display:flex;gap:4px;color:var(--red-t)}.stars .i{width:24px;height:24px;fill:currentColor}
+.smp{padding:4px 14px;border:1.5px dashed var(--red-t);border-radius:99px;color:var(--red-t);font-weight:700;font-size:.95rem}
+@media(max-width:900px){.rvw{grid-template-columns:minmax(0,1fr);gap:16px}}
