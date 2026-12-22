@@ -17,7 +17,6 @@ h2{font-size:clamp(1.95rem,3.4vw,3.2rem)}
 h3{font-size:1.2rem;line-height:1.2;letter-spacing:-.012em}
 a{color:inherit;text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--red-t);outline-offset:3px}
-.stats :focus-visible,.svc :focus-visible,.qld :focus-visible,.foot :focus-visible,.dark :focus-visible,.con-l :focus-visible,.bar :focus-visible{outline-color:#fff}
 .wrap{width:100%;max-width:calc(var(--max) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
 .i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 20px;z-index:99}.skip:focus{left:0}
@@ -53,7 +52,6 @@ a{color:inherit;text-underline-offset:.18em}
 .deco span{position:absolute;rotate:var(--r);color:var(--char);opacity:.17}
 .deco .red{color:var(--red);opacity:.32}
 .deco .i{width:var(--s);height:var(--s);stroke-width:1.3}
-.stats .deco span{color:#fff;opacity:.2}.stats .deco .red{color:var(--red);opacity:.65}
 
 .hero{position:relative;background:linear-gradient(120deg,#fff,var(--mist) 45%,#E6E9EB)}
 .hero-g{position:relative;display:grid;gap:44px clamp(36px,5vw,96px);padding-block:clamp(36px,4vw,64px)}
@@ -124,11 +122,6 @@ a{color:inherit;text-underline-offset:.18em}
 @media(min-width:901px){.fg{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}.fg h2{font-size:2rem}}
 .more{margin-top:44px;text-align:center}
 
-.stats{position:relative;background:var(--ink);color:#fff;padding-block:clamp(72px,8vw,116px)}
-.stats dl{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:36px 24px;text-align:center}
-.stats dl>div{display:flex;flex-direction:column}
-.stats dd{font-size:clamp(3rem,5.6vw,5rem);font-weight:800;line-height:1;letter-spacing:-.04em}
-.stats dt{order:2;margin-top:10px;color:#D9DCDE;font-weight:500;text-wrap:balance}
 
 .why{background:var(--mist);padding-block:var(--gap)}
 .why-g{display:grid;gap:20px}
@@ -272,7 +265,6 @@ a{color:inherit;text-underline-offset:.18em}
 @media(max-width:760px){
 html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first-child{display:none}.bar .wrap{justify-content:center;min-height:36px}
 .top .wrap{min-height:70px}.logo img{height:38px}.top .btn-s{display:none}
-.stats dl{grid-template-columns:1fr 1fr}
 .stick{position:fixed;inset:auto 0 0;z-index:26;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
 .stick a{text-transform:capitalize;display:grid;place-items:center;min-height:58px;color:#fff;font-weight:700;text-decoration:none}.stick a:first-child{background:var(--red-t)}
 .up{bottom:74px;right:14px;scale:.85}body{padding-bottom:58px}.hero .deco{display:none}.hero .btn{width:100%}}
@@ -281,7 +273,7 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(min-width:981px){.tiles:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.tiles:has(>:nth-child(5):last-child)>li{grid-column:span 2}.tiles:has(>:nth-child(5):last-child)>li:nth-child(n+4){grid-column:span 3}}
 .tel-ic{flex:none}
 @media(min-width:1121px) and (max-width:1240px){.top .wrap{gap:10px}.top nav>ul{gap:0}.top nav>ul>li>a{padding-inline:9px}.top .btn-s{padding-inline:18px}}
-@media(max-width:980px){.ph .deco,.stats .deco{display:none}}
+@media(max-width:980px){.ph .deco{display:none}}
 /* Alternating text and image rows */
 .zz{display:grid;gap:30px clamp(36px,6vw,110px)}.zz+.zz{margin-top:clamp(56px,7vw,112px)}
 .zt h2{margin-bottom:18px}.zt p+p{margin-top:16px}.zt h3{margin:26px 0 8px;font-size:1.4rem}.zt{font-size:1.12rem}.zt .zb{margin-top:28px}
@@ -348,3 +340,8 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 @media(min-width:981px){.foot-g{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,1.25fr)}}
 .con-l h1{font-size:clamp(1.95rem,3.4vw,3.2rem)}.con-l h1+p{margin:18px 0 32px;font-size:1.12rem;max-width:30em}
 #main>.con:only-child{padding-block:clamp(36px,5vw,80px)}
+/* Policy pages and footer links */
+@media(min-width:981px){.ph-s .wrap{grid-template-columns:minmax(0,1fr)}}
+.pp{max-width:54em;margin-inline:auto}.pp a{color:var(--red-t);font-weight:600}
+.pol{display:inline-flex;gap:22px;margin-left:auto}.pol a{color:#fff;text-decoration:underline}
+@media(max-width:900px){.pol{margin-left:0}}
