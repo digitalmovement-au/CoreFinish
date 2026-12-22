@@ -1,0 +1,13 @@
+<?php /** Quote section: contact details beside the form. */ ?>
+<section class="quote">
+	<div class="wrap quote-grid">
+		<div>
+			<h2><?php echo esc_html( $args['title'] ?? 'Get a free quote' ); ?></h2>
+			<p class="lead">Send the details and a few photos, or call and talk to Emil.</p>
+			<p class="big"><a href="<?php echo esc_url( cf_tel() ); ?>"><?php echo esc_html( cf_opt( 'phone' ) ); ?></a></p>
+			<p><a href="mailto:<?php echo esc_attr( cf_opt( 'email' ) ); ?>"><?php echo esc_html( cf_opt( 'email' ) ); ?></a></p>
+			<ul class="creds"><li>QBCC licence <?php echo esc_html( cf_opt( 'qbcc' ) ); ?></li><li><?php echo esc_html( cf_opt( 'insurance' ) ); ?></li></ul>
+		</div>
+		<?php cf_part( 'quote-form', array( 'title' => '' ) + $args ); ?>
+	</div>
+</section>
