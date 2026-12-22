@@ -67,6 +67,32 @@
 		root.classList.add('no-map');
 	}
 
+	/* Ads page: drag the roller to repaint the house, and choose its colour */
+	const paint = $('.pt');
+	if (paint) {
+		const range = $('.pt-range', paint);
+		let touched = false;
+		const set = (v) => paint.style.setProperty('--x', v + '%');
+		range.addEventListener('input', () => { touched = true; set(range.value); });
+		$$('.sw input').forEach((r) => r.addEventListener('change', () => { paint.style.setProperty('--c', r.value); if (+range.value < 60) { range.value = 100; set(100); } }));
+		if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+			range.value = 4; set(4);
+			const io = new IntersectionObserver(([e]) => {
+				if (!e.isIntersecting) return;
+				io.disconnect();
+				const from = performance.now();
+				const step = (now) => {
+					if (touched) return;
+					const t = Math.min(1, Math.max(0, (now - from) / 1900)), v = 4 + 58 * (1 - Math.pow(1 - t, 3));
+					range.value = v; set(v.toFixed(1));
+					if (t < 1) requestAnimationFrame(step);
+				};
+				requestAnimationFrame(step);
+			}, { threshold: .55 });
+			io.observe(paint);
+		}
+	}
+
 	/* Offer countdown. It runs to one fixed date for everyone, and the offer disappears when that passes. */
 	const clocks = $$('[data-deadline]');
 	if (clocks.length) {
