@@ -70,14 +70,15 @@
 
 	/* Quote forms. There is no server on GitHub Pages, so this writes the email for the visitor. */
 	$$('[data-qf]').forEach((form) => {
-		const errs = $('.errs', form), note = $('.qf-note', form), name = $('[name=Name]', form), phone = $('[name=Phone]', form);
+		const errs = $('.errs', form), note = $('.qf-note', form), name = $('[name=Name]', form), phone = $('[name=Phone]', form), email = $('[name=Email]', form);
 		form.noValidate = true;
 		form.addEventListener('submit', (e) => {
 			e.preventDefault();
 			const bad = [];
 			if (!name.value.trim()) bad.push([name, 'Enter your name.']);
 			if (phone.value.replace(/\D/g, '').length < 8) bad.push([phone, 'Enter a phone number with at least 8 digits.']);
-			[name, phone].forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+			if (email.value.trim() && !email.validity.valid) bad.push([email, 'Check the email address. It should look like name@example.com.']);
+			[name, phone, email].forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
 			errs.replaceChildren(...bad.map((b) => Object.assign(document.createElement('p'), { textContent: b[1] })));
 			errs.hidden = !bad.length;
 			if (bad.length) {

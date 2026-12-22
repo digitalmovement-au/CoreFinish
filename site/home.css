@@ -119,7 +119,6 @@ a{color:inherit;text-underline-offset:.18em}
 @media(min-width:1001px){.pc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pc li{position:relative;padding:32px;border-radius:var(--r);background:#fff;box-shadow:var(--sh)}.pc h2{font-size:1.4rem;margin:20px 0 8px}
 .pc .n{position:absolute;right:28px;top:22px;font-size:3.4rem;font-weight:800;line-height:1;color:var(--line)}
-.fg{display:grid;gap:24px clamp(36px,6vw,100px)}.fg+.fg{margin-top:56px}
 @media(min-width:901px){.fg{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}.fg h2{font-size:2rem}}
 .more{margin-top:44px;text-align:center}
 
@@ -222,13 +221,6 @@ a{color:inherit;text-underline-offset:.18em}
 .faq{padding-block:var(--gap)}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:28px;padding:10px;border-radius:32px;background:var(--mist);font-weight:650;line-height:1.3}
 .ask>span:nth-child(2){flex:1;min-width:130px}
-.faq details{border:1.5px solid var(--line);border-radius:18px;margin-bottom:14px}
-.faq details[open]{border-color:transparent;border-left:5px solid var(--red-t);border-radius:6px 18px 18px 6px;background:linear-gradient(100deg,#fff,#FDEFEF);box-shadow:var(--sh)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;font-weight:650;font-size:1.14rem;line-height:1.35;cursor:pointer;list-style:none;border-radius:18px}
-.faq summary::-webkit-details-marker{display:none}
-.pm{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--mist);transition:rotate .25s}
-[open] .pm{rotate:45deg;background:var(--red-t);color:#fff}
-.faq details p{padding:0 22px 22px}
 
 .con{background:var(--mist);padding-block:var(--gap)}
 .con-g{display:grid;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgb(36 39 42/.45)}
@@ -348,17 +340,10 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 .bg-w{background:#fff}.bg-m{background:var(--mist)}
 .bg-w .sg li,.bg-w .mt6 a,.bg-w .pc li,.bg-w .al a{background:var(--mist);box-shadow:none}
 .bg-w .pc .n{color:#C3CACE}
-.bg-m .faq-g details:not([open]),.bg-m .fg details:not([open]),.bg-m .ask,.bg-m .sc{background:#fff}
+.bg-m .ask,.bg-m .sc,.bg-m .fq details:not([open]){background:#fff}
 .bg-m .steps .n{background-color:#fff}
 .sg li{text-align:center}.sg .ci{margin-inline:auto}
-/* FAQs: one centred column */
 .faq .sh{margin-bottom:clamp(26px,3vw,40px)}
-.fl summary{position:relative;justify-content:center;text-align:center;padding-inline:66px}.fl .pm{position:absolute;right:18px;top:50%;margin-top:-18px}
-.fl details p{text-align:center;padding-inline:clamp(20px,6vw,90px)}
-.fl details[open]{border-left:0;border-top:5px solid var(--red-t);border-radius:6px 6px 18px 18px;background:linear-gradient(#FDEFEF,#fff)}
-.fl details:last-child{margin-bottom:0}
-.faq .ask{width:fit-content;max-width:100%;margin:32px auto 0;justify-content:center}.faq .ask>span:nth-child(2){flex:0 1 auto;margin-right:12px}
-.fg{display:block}.fg h2{text-align:center;margin-bottom:24px;font-size:clamp(1.6rem,2.4vw,2.2rem)}
 /* Suburb pages */
 .nb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}.nb li{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 16px;border-radius:16px;background:#fff;font-weight:650}.bg-w .nb li{background:var(--mist)}.nb .i{color:var(--red-t)}.areas .zb{margin-top:26px}
 /* Ad landing page */
@@ -398,9 +383,29 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 .hc h3{margin:16px 0 10px;font-size:1.5rem}.hc p{margin-bottom:20px;color:#3C4145}
 .hc a:hover{translate:0 -6px}.hc a:hover img{scale:1.06}
 @media(min-width:901px){.hc{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Phones: questions and answers read from the left */
-@media(max-width:760px){.fl summary{justify-content:flex-start;text-align:left;padding-inline:20px 66px}.fl details p{text-align:left;padding-inline:20px}.fg h2{text-align:left}}
 /* Phones: one-line help strip, no gap under the footer, floating button leaves at the footer */
 @media(max-width:760px){.faq .ask{flex-wrap:nowrap;width:100%;justify-content:space-between;gap:10px;padding:8px}.faq .ask>span:nth-child(2){flex:1;min-width:0;margin:0;text-align:left;white-space:nowrap}.ask .dm{display:none}.ask .ci{width:46px;height:46px}
 .foot{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 .callnow{transition:opacity .25s,visibility .25s}.at-foot .callnow{opacity:0;visibility:hidden}.at-end .up{opacity:0;visibility:hidden}}
+/* FAQs: question cards in two columns */
+.fq{display:grid;gap:18px}.fq>div{display:grid;gap:18px;align-content:start}
+.fq details{border-radius:22px;background:var(--mist);transition:background .25s,color .25s}
+.fq summary{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px 20px;border-radius:22px;font-weight:700;font-size:1.14rem;line-height:1.3;cursor:pointer;list-style:none}
+.fq summary::-webkit-details-marker{display:none}.qt{flex:1;min-width:0}
+.fq .gi{flex:none;transition:background .25s,color .25s}
+.pm{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red-t);transition:rotate .25s}.bg-m .pm{background:var(--mist)}
+.fq details:not([open]):hover{box-shadow:inset 0 0 0 2px var(--red-t)}
+.fq details[open]{background:var(--ink);color:#fff;box-shadow:var(--sh)}
+.fq [open] .gi{background:var(--red-t);color:#fff}.fq [open] .pm{rotate:45deg;background:var(--red-t);color:#fff}
+.fq [open] summary:focus-visible{outline-color:#fff;outline-offset:-5px}
+.fq details>p{padding:0 24px 26px 92px;color:#E9EBEC;font-size:1.06rem}
+.faq .ask{margin:0;min-height:88px;padding:14px 20px;border-radius:22px;background:var(--red-t);color:#fff;flex-wrap:nowrap;font-size:1.14rem}
+.faq .ask .ci{background:#fff;color:var(--red-t);border-radius:16px;width:56px;height:56px}.faq .ask>span:nth-child(2){flex:1;min-width:0}
+.faq .ask .btn{background-color:#fff;color:var(--red-t);--paint:#24272A;--sweep:none;box-shadow:none}.faq .ask .btn:hover{color:#fff;background-color:var(--ink)}.faq .ask .btn::before{display:none}
+.fq+.ask{margin-top:18px}
+@media(min-width:861px){.fq{grid-template-columns:repeat(2,minmax(0,1fr))}.fq+.ask{width:fit-content;margin-inline:auto;gap:18px;padding-right:24px}}
+@media(max-width:760px){.fq summary{gap:12px;padding:14px;min-height:76px;font-size:1.06rem}.fq .gi{width:46px;height:46px;border-radius:13px;font-size:1.1rem}.fq details>p{padding:0 18px 22px}
+.faq .ask{padding:12px 14px;min-height:72px}.faq .ask .ci{width:46px;height:46px;border-radius:13px}
+/* Contact page: the form comes first */
+.con-g:has(h1) .qf{order:-1}#main>.con:only-child{padding-top:20px}}
+@media(max-width:370px){.faq .ask .ci{display:none}}
