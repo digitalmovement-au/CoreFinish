@@ -408,3 +408,4 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 .con-g:has(h1) .qf{order:-1}#main>.con:only-child{padding-top:20px}}
 @media(max-width:370px){.faq .ask .ci{display:none}}
 .pc li{text-align:center}.pc .ci{margin-inline:auto}
+#get-quote{scroll-margin-top:56px}@media(max-width:900px){#get-quote{scroll-margin-top:8px}}
