@@ -503,3 +503,14 @@ html{scroll-padding-top:88px}.bar-r .i,.bar a{display:none}.bar .wrap>span:first
 .stars{display:flex;gap:4px;color:var(--red-t)}.stars .i{width:24px;height:24px;fill:currentColor}
 .smp{padding:4px 14px;border:1.5px dashed var(--red-t);border-radius:99px;color:var(--red-t);font-weight:700;font-size:.95rem}
 @media(max-width:900px){.rvw{grid-template-columns:minmax(0,1fr);gap:16px}}
+/* Read More on location pages */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rm{display:flex;flex-direction:column;margin-top:14px}
+.rm summary{position:relative;order:2;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--red-t);font-weight:750;cursor:pointer;list-style:none}
+.rm summary::-webkit-details-marker{display:none}
+.rm summary:hover{text-decoration:underline;text-underline-offset:5px}
+.rm summary .i{width:20px;height:20px;transition:rotate .2s}.rm[open] summary .i{rotate:180deg}
+.rm-c,.rm[open] .rm-o{display:none}.rm[open] .rm-c{display:inline}
+.rm-b{padding-bottom:8px}.zt .rm+.zb{margin-top:16px}
+@media(min-width:901px){.zz:has(.rm[open]){align-items:start}}
+@media(max-width:760px){.zt .rm summary{align-self:center}}
