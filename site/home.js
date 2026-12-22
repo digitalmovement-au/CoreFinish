@@ -4,13 +4,15 @@
 	const root = document.documentElement;
 
 	const nav = $('#nav'), burger = $('.burger');
-	const menu = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; };
-	burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
-	const subs = $$('.has', nav);
-	const sub = (li, open) => { li.classList.toggle('open', open); $('.sub-t', li).setAttribute('aria-expanded', open); };
-	subs.forEach((li) => $('.sub-t', li).addEventListener('click', () => { const open = !li.classList.contains('open'); subs.forEach((x) => sub(x, x === li && open)); }));
-	document.addEventListener('click', (e) => { if (!nav.contains(e.target)) subs.forEach((x) => sub(x, false)); });
-	document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const li = subs.find((x) => x.classList.contains('open')); if (li) { sub(li, false); $('.sub-t', li).focus(); } else if (nav.classList.contains('open')) { menu(false); burger.focus(); } });
+	if (nav && burger) {
+		const menu = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; };
+		burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
+		const subs = $$('.has', nav);
+		const sub = (li, open) => { li.classList.toggle('open', open); $('.sub-t', li).setAttribute('aria-expanded', open); };
+		subs.forEach((li) => $('.sub-t', li).addEventListener('click', () => { const open = !li.classList.contains('open'); subs.forEach((x) => sub(x, x === li && open)); }));
+		document.addEventListener('click', (e) => { if (!nav.contains(e.target)) subs.forEach((x) => sub(x, false)); });
+		document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const li = subs.find((x) => x.classList.contains('open')); if (li) { sub(li, false); $('.sub-t', li).focus(); } else if (nav.classList.contains('open')) { menu(false); burger.focus(); } });
+	}
 
 	/* Scroll progress and back to top */
 	const up = $('.up');
@@ -45,11 +47,12 @@
 	const names = { sunshine: 'Sunshine Coast', brisbane: 'Brisbane', logan: 'Our base', gold: 'Gold Coast' };
 	const box = $('#map');
 	if (box && window.L) {
-		const map = L.map(box, { scrollWheelZoom: false }), focus = spots[box.dataset.focus];
+		const map = L.map(box, { scrollWheelZoom: false }), spot = box.dataset.spot && box.dataset.spot.split(',').map(Number), focus = spot ? [...spot, 13] : spots[box.dataset.focus];
 		if (focus) map.setView(focus.slice(0, 2), focus[2]);
 		else map.fitBounds(L.latLngBounds(Object.values(spots).map((s) => s.slice(0, 2))), { padding: [50, 50] });
 		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-		Object.entries(spots).forEach(([k, s]) => {
+		if (spot) L.marker(spot, { title: box.dataset.name, alt: box.dataset.name, interactive: false, keyboard: false, icon: L.divIcon({ className: 'pin', iconSize: [28, 28] }) }).addTo(map).bindTooltip(box.dataset.name, { permanent: true, direction: 'right', offset: [16, 0], className: 'lab' });
+		else Object.entries(spots).forEach(([k, s]) => {
 			const n = k === 'logan' ? 30 : 24, link = $(`[data-area="${k}"]`);
 			const m = L.marker(s.slice(0, 2), { title: names[k], alt: names[k], interactive: !!link, keyboard: !!link, icon: L.divIcon({ className: 'pin' + (k === 'logan' ? ' base' : ''), iconSize: [n, n] }) })
 				.addTo(map).bindTooltip(names[k], { permanent: true, direction: k === 'logan' ? 'left' : 'right', offset: k === 'logan' ? [-16, 0] : [14, 0], className: 'lab' });
