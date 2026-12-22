@@ -5,7 +5,7 @@
 
 	const nav = $('#nav'), burger = $('.burger');
 	if (nav && burger) {
-		const menu = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; };
+		const menu = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
 		burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
 		const subs = $$('.has', nav);
 		const sub = (li, open) => { li.classList.toggle('open', open); $('.sub-t', li).setAttribute('aria-expanded', open); };
