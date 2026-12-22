@@ -102,7 +102,6 @@ ul,ol{list-style:none}
 .head-form .btn[type=submit]{width:100%}
 @media(min-width:901px){.head-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,5vw,96px);align-items:center}}
 @media(max-width:900px){.head-form .form{margin-top:36px}}
-@media(min-width:901px) and (max-width:1200px){.head-form .form{grid-template-columns:minmax(0,1fr)}}
 
 /* Sections */
 .band{padding-block:var(--gap)}
